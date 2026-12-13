@@ -56,10 +56,11 @@ void    init_board(int board[4][4])
     {
         while (j < 4)
         {
-            printf("%d ",board[i][j]);
+            printf("%4d ",board[i][j]);
             j++;
         }
         j = 0;
+        printf("\n");
         printf("\n");
         i++;
     }
