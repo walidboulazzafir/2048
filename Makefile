@@ -3,7 +3,7 @@ NAME = 2048
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
-SRCS = main.c board.c movement.c input.c game.c
+SRCS = main.c board.c movement.c input.c game.c style.c
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)

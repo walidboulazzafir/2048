@@ -1,4 +1,5 @@
 #include "board.h"
+#include "style.h"
 
 int rand_range(int min, int max) {
     return rand() % (max - min + 1) + min;
@@ -108,7 +109,7 @@ void print_board(int board[4][4])
         j = 0;
         while (j < 4)
         {
-            printf("%4d", board[i][j]);
+            print_tile(board[i][j]);
             j++;
         }
         printf("\n");

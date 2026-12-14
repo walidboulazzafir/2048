@@ -3,7 +3,6 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <time.h>
-
 void    init_board(int board[4][4]);
 void copy_board(int src[4][4], int dest[4][4]);
 int board_changed(int before[4][4], int after[4][4]);
