@@ -7,19 +7,20 @@ int rand_range(int min, int max) {
 int has_empty_cell(int board[4][4])
 {
     int i = 0;
-    int j;
-    while(i < 4)
+    int j = 0;
+
+    while (i < 4)
     {
-        while(j < 4)
+        while (j < 4)
         {
-            if(board[i][j] == 0)
-                return(1);
+            if (board[i][j] == 0)
+                return (1);
             j++;
         }
         j = 0;
         i++;
     }
-    return(0);
+    return (0);
 }
 
 void random_nums(int *i,int *j)
@@ -46,21 +47,70 @@ void rand_num(int board[4][4])
     else
         board[i][j] = 4;
 } 
-void    init_board(int board[4][4])
+void init_board(int board[4][4])
 {
-    srand((unsigned int)time(NULL));
-    rand_num(board);
     int i = 0;
-    int j = 0;
+    int j;
+
     while (i < 4)
     {
+        j = 0;
         while (j < 4)
         {
-            printf("%4d ",board[i][j]);
+            board[i][j] = 0;
             j++;
         }
+        i++;
+    }
+}
+
+int board_changed(int before[4][4], int after[4][4])
+{
+    int i = 0;
+    int j;
+    while (i < 4)
+    {
+        j = 0 ;
+        while (j < 4)
+        {
+            if(before[i][j] != after[i][j])
+                return(1);
+            j++;
+        }
+        i++;
+    }
+    return(0);
+}
+
+void copy_board(int src[4][4], int dest[4][4])
+{
+    int i = 0;
+    int j;
+    while (i < 4)
+    {
         j = 0;
-        printf("\n");
+        while (j < 4)
+        {
+            dest[i][j] = src[i][j];
+            j++;
+        }
+        i++;
+    }
+}
+
+void print_board(int board[4][4])
+{
+    int i = 0;
+    int j = 0;
+
+    while (i < 4)
+    {
+        j = 0;
+        while (j < 4)
+        {
+            printf("%4d", board[i][j]);
+            j++;
+        }
         printf("\n");
         i++;
     }
